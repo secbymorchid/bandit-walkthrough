@@ -1,54 +1,27 @@
-# Bandit Level 29 → Level 30
+# 29 → 30 · Read another branch in place
 
-## Level Information
-- **Level:** 29 → 30
-- **Username:** bandit29
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit30.html)
 
-## Level Goal
-There is a git repository at ssh://bandit29-git@localhost/home/bandit29-git/repo. The password for the user bandit29-git is the same as for the user bandit29.
+A fresh clone normally checks out one branch. What else did Git fetch?
 
-Clone the repository and find the password for the next level.
+<details>
+<summary>Compare two snapshots without switching branches</summary>
 
-## Solution Steps
-### 1. Connect to Bandit29
-````bash
-ssh bandit29@bandit.labs.overthewire.org -p 2220
-````
-### 2. Create Temporary Directory
-````bash
-mkdir /tmp/mydir789
-cd /tmp/mydir789
-````
-### 3. Clone Git Repository
-````bash
-git clone ssh://bandit29-git@localhost/home/bandit29-git/repo
-````
-Password: Use bandit29 password when prompted
-### 4. Check Git Branches
-````bash
-cd repo
+```bash
 git branch -a
-````
-Output: Shows multiple branches including dev
+```
 
-### 5. Switch to Development Branch
-````bash
-git checkout dev
-````
-### 6. Examine Branch Contents
-````bash
-cat README
-````
-Output: Shows password in dev branch README
+The listing in my notes included a development branch. In a clone where it appears as `remotes/origin/dev`, you can compare its README with the current one directly.
 
-## Important Concepts
-### Git Branching Security
-- Sensitive data in non-main branches
+```bash
+git diff HEAD origin/dev -- README
+git show origin/dev:README
+```
 
-- Developers often store secrets in feature branches
+The first command shows the change. The second prints the version on that branch. Neither changes your working tree.
 
-Shows need for branch protection rules
+I originally called this a privilege escalation. My own listing only showed that Git had already fetched the branch. The lesson is about what a reader of the repository can see, even when the default branch looks clean.
 
-Demonstrates horizontal privilege escalation via branch access
+</details>
+
+[← Previous](LEVEL-29.md) · [All levels](README.md) · [Next →](LEVEL-31.md)

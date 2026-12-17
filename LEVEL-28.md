@@ -1,52 +1,32 @@
-# Bandit Level 27 → Level 28
+# 27 → 28 · What did Git check out?
 
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit28.html)
 
-## Level Information
-- **Level:** 27 → 28
-- **Username:** bandit27
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+The first Git exercise is about the files you can see straight after cloning. There's no need to start with the history.
 
+<details>
+<summary>Inspect the working tree</summary>
 
-## Level Goal
-There is a git repository at ssh://bandit27-git@localhost/home/bandit27-git/repo. The password for the user bandit27-git is the same as for the user bandit27.
+Use the repository address from the level prompt. A fresh directory keeps the game checkout separate from your own projects.
 
-Clone the repository and find the password for the next level.
-
-## Solution Steps
-
-### 1. Connect to Bandit27
-````bash
-ssh bandit27@bandit.labs.overthewire.org -p 2220
-````
-### 2. Create Temporary Working Directory
-````bash
-mkdir /tmp/mydir123
-cd /tmp/mydir123
-````
-### 3. Clone Git Repository
-````bash
-git clone ssh://bandit27-git@localhost/home/bandit27-git/repo
-````
-Password: Use bandit27 password when prompted
-
-### 4. Navigate to Repository
-````bash
-cd repo
-````
-### 5. Examine Repository Contents
-````bash
-ls -la
+```bash
+git status --short --branch
+git ls-files
 cat README
-````
-Output: Shows password in README file
+```
 
-## Important Concepts
-### Git Repository Access
-- SSH-based git repository
+Run these inside the game checkout. The spelling of `README` comes from the listing. This walkthrough uses `README.md` instead, so the same filename won't work in both places.
 
-- Repository contains credentials in plain text
+`git ls-files` lists tracked paths in the index. It answers a different question from `ls`, which also sees untracked files. Here is the difference in an empty practice directory.
 
-- Demonstrates information disclosure in version control
+```console
+$ git init -q -b main
+$ touch README scratch
+$ git add README
+$ git ls-files
+README
+```
 
-- Shows importance of .gitignore and credential management
+</details>
+
+[← Previous](LEVEL-27.md) · [All levels](README.md) · [Next →](LEVEL-29.md)

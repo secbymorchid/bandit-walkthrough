@@ -1,59 +1,29 @@
-# Bandit Level 31 → Level 32
-## Level Information
-- **Level:** 31 → 32
-- **Username:** bandit31
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+# 31 → 32 · Why Git ignored the file
 
-## Level Goal
-There is a git repository at ssh://bandit31-git@localhost/home/bandit31-git/repo. The password for the user bandit31-git is the same as for the user bandit31.
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit32.html)
 
-Clone the repository and find the password for the next level.
+If a new file doesn't appear in `git status`, find the rule that matched it before changing anything.
 
-## Solution Steps
-### 1. Connect to Bandit31
-````bash
-ssh bandit31@bandit.labs.overthewire.org -p 2220
-````
-### 2. Create Temporary Directory
-````bash
-mkdir /tmp/mydir345
-cd /tmp/mydir345
-````
-### 3. Clone Git Repository
-````bash
-git clone ssh://bandit31-git@localhost/home/bandit31-git/repo
-````
-Password: Use bandit31 password when prompted
+<details>
+<summary>Check the rule and inspect the index</summary>
 
-### 4. Check .gitignore
-````bash
-cd repo
-cat .gitignore
-````
-Output: Shows *.txt files are ignored
+The game repository has instructions in its README and an ignore rule for text files. Here's a local version of the same decision, with a harmless filename. Use an empty directory.
 
-### 5. Create Required File
-````bash
-echo "May I come in?" > key.txt
- ````
-### 6. Add, Commit, and Push
- ````bash
-git add -f key.txt
-git commit -m "Adding key.txt"
-git push origin master
-````
-Password: Use bandit31 password when prompted
+```console
+$ git init -q -b main
+$ printf '*.txt\n' > .gitignore
+$ printf 'practice only\n' > note.txt
+$ git check-ignore note.txt
+note.txt
+$ git add -f -- note.txt
+$ git diff --cached --name-only
+note.txt
+```
 
-### 7. Check Output for Password
-Output from git push contains the password for bandit32
+For the exact rule and line number, add `-v` to `git check-ignore` before staging. The force flag here applies only to that path. [Ignore rules](https://git-scm.com/docs/gitignore) normally apply to untracked files.
 
-## Important Concepts
-### Gitignore Bypass
-- .gitignore configured to ignore certain files
+In the game, check the requested filename, contents and destination branch against the repository's own README. The final feedback comes from the remote during the push. The local example stops at the index and never contacts a remote.
 
-- git add -f forces addition of ignored files
+</details>
 
-- Push triggers remote hook that reveals password
-
-- Shows server-side git hooks and their security implications
+[← Previous](LEVEL-31.md) · [All levels](README.md) · [Next →](LEVEL-33.md)

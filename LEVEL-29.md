@@ -1,51 +1,33 @@
-# Bandit Level 28 → Level 29
+# 28 → 29 · What an older commit remembers
 
-## Level Information
-- **Level:** 28 → 29
-- **Username:** bandit28
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit29.html)
 
-## Level Goal
-There is a git repository at ssh://bandit28-git@localhost/home/bandit28-git/repo. The password for the user bandit28-git is the same as for the user bandit28.
+A file looks clean today. Can you tell what changed without checking out an old version?
 
-Clone the repository and find the password for the next level.
+<details>
+<summary>Read the history of one file</summary>
 
-## Solution Steps
-### 1. Connect to Bandit28
 ```bash
-ssh bandit28@bandit.labs.overthewire.org -p 2220
-````
-### 2. Create Temporary Directory
-````bash
-mkdir /tmp/mydir456
-cd /tmp/mydir456
-````
-### 3. Clone Git Repository
+git log --oneline -- README
+git log -p -- README
+```
+
+The first command gives you the commit subjects. The second shows the patches. Read the removed lines as carefully as the additions.
+
+You can see the same effect in this walkthrough's own history. From a full clone of **this repository**, try the following read-only example.
+
 ```bash
-git clone ssh://bandit28-git@localhost/home/bandit28-git/repo
-````
-Password: Use bandit28 password when prompted
+git show 8eb6b36:README.md | head -n 1
+```
 
-### 4. Check Git History
-````bash
-cd repo
-git log
-````
-Output: Shows commit history
+```text
+# OverTheWire Bandit – Solution Walkthrough
+```
 
-### 5. Examine Previous Commit
-````bash
-git show <commit-hash-from-log>
-````
-Output: Reveals password that was removed in latest commit
+That's the title of the original README from December 2025. The file in your working directory stays exactly where it was.
 
-## Important Concepts
-### Git History Analysis
-- Credentials removed in recent commit
+If a real credential appears in a commit, [revoke or rotate it first](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository). Editing the current file leaves the earlier snapshot available.
 
-- Previous commits still contain sensitive data
+</details>
 
-- Demonstrates why git filter-branch or BFG is needed to truly remove secrets
-
-- Shows importance of auditing git history
+[← Previous](LEVEL-28.md) · [All levels](README.md) · [Next →](LEVEL-30.md)

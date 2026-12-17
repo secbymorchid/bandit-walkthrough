@@ -1,47 +1,27 @@
-# Bandit Level 32 → Level 33
-## Level Information
-- **Level:** 32 → 33
-- **Username:** bandit32
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+# 32 → 33 · The uppercase prompt
 
-## Level Goal
-After all this git stuff its time for another escape. Good luck!
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit33.html)
 
-## Solution Steps
-### 1. Connect to Bandit32
-````bash
-ssh bandit32@bandit.labs.overthewire.org -p 2220
-````
-### 2. Understand the UPPERCASE Shell
-Upon login, you're in a shell that converts all input to uppercase
+The last prompt changes the text you enter. Does that tell you what the program will actually execute?
 
-````bash
-$ ls
-# Converts to: LS (command not found)
-````
-### 3. Exploit Shell Variable Expansion
-````bash
-$0
-````
-This executes the current shell program (bypasses uppercase conversion)
+<details>
+<summary>Follow the input through two stages</summary>
 
-### 4. Get Normal Shell
-```èbash
-$0
-# Then once in new shell:
-/bin/bash
-````
-### 5. Retrieve Bandit33 Password
-````bash
-cat /etc/bandit_pass/bandit33
-````
-##Important Concepts
-- Restricted Shell Escape
-- UPPERCASE shell transforms all input
+In my notes, typing `ls` produced an error about `LS`. The spelling in the error is the useful evidence. Something transformed the line before command lookup.
 
-- $0 references the current shell/program name
+Here's a local model of just that transformation. It prints text and never executes it.
 
-- Environment variables bypass input transformation
+```console
+$ printf 'report-07.txt\n' | LC_ALL=C tr 'a-z' 'A-Z'
+REPORT-07.TXT
+```
 
-- Demonstrates shell meta-character exploitation
+The letters changed. The digits and punctuation survived. A shell gives some punctuation a meaning of its own when it parses input, so changing the case of letters is a poor way to restrict what a user can do.
+
+For a tool that only needs to display a report, I would let the user choose from known report names and open the selected file directly.
+
+That brings these notes back to [the file called `-`](LEVEL-02.md). In both exercises the important question is which program interprets the characters next.
+
+</details>
+
+[← Previous](LEVEL-32.md) · [All levels](README.md)

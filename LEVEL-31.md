@@ -1,50 +1,33 @@
-# Bandit Level 30 → Level 31
-## Level Information
-- **Level:** 30 → 31
-- **Username:** bandit30
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+# 30 → 31 · What does the tag point to?
 
-## Level Goal
-There is a git repository at ssh://bandit30-git@localhost/home/bandit30-git/repo. The password for the user bandit30-git is the same as for the user bandit30.
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit31.html)
 
-Clone the repository and find the password for the next level.
+A tag has a name and a target. The target doesn't have to be a commit.
 
-## Solution Steps
-### 1. Connect to Bandit30
-````bash
-ssh bandit30@bandit.labs.overthewire.org -p 2220
-````
-### 2. Create Temporary Directory
-````bash
-mkdir /tmp/mydir012
-cd /tmp/mydir012
-````
- Clone Git Repository
-````bash
-git clone ssh://bandit30-git@localhost/home/bandit30-git/repo
-````
-Password: Use bandit30 password when prompted
+<details>
+<summary>Ask Git for the object type</summary>
 
-### 4. Check Git Tags
-````bash
-cd repo
-git tag
-````
-Output: Shows a tag name
+```bash
+git tag --list
+git for-each-ref --format='%(refname:short) %(objecttype)' refs/tags
+```
 
-### 5. Examine Tag Contents
-````bash
-git show secret
-````
-Output: Reveals password stored in tag
+If the type is `tag`, you're looking at an annotated tag object. If it's `blob`, the reference points directly at file content. Use `git show` with the name from your own listing to see what Git stored.
 
-## Important Concepts
-### Git Tag Storage
-- Secrets stored in git tags
+You can reproduce the second case without creating a commit. Start in a new, empty directory.
 
-- Tags often overlooked in security audits
+```console
+$ git init -q -b main
+$ printf 'first draft\n' | git hash-object -w --stdin > object-id
+$ git tag draft "$(cat object-id)"
+$ git cat-file -t draft
+blob
+$ git show draft
+first draft
+```
 
-- Alternative storage location for sensitive data
+There's no file named `draft` in the working tree. The name lives under Git's tag references.
 
-- Shows comprehensive git security assessment needed
+</details>
+
+[← Previous](LEVEL-30.md) · [All levels](README.md) · [Next →](LEVEL-32.md)
