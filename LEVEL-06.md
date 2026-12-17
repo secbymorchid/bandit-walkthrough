@@ -1,53 +1,34 @@
-# Bandit Level 5 → Level 6
+# 5 → 6 · Find a file by size and mode
 
-## Level Information
-- **Level:** 5 → 6
-- **Username:** bandit5
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit6.html)
 
-## Level Goal
-The password for the next level is stored in a file somewhere under the `inhere` directory with these properties:
-- Human-readable
-- 1033 bytes in size
-- Not executable
+The clue gives a byte count. Check which unit `find` uses when you supply a number with no suffix.
 
-## Solution Steps
+<details>
+<summary>Combine the filters and check the contents</summary>
 
-### 1. Connect to Bandit5
 ```bash
-ssh bandit5@bandit.labs.overthewire.org -p 2220
+find inhere -type f -size 1033c ! -executable -exec file {} \;
 ```
-#### 2. Navigate to the inhere Directory
-```bash 
-cd inhere 
-```
-### 3. Find the File with Specific Properties
-Use the find command with multiple criteria
+
+The `c` means bytes. Without it, GNU `find` counts 512-byte blocks, rounding up. The execution test uses the permissions of the account running the search.
+
+The last part passes each match to `file`. That matters because a non-executable file could still be binary. My match was `inhere/maybehere07/.file2`.
+
 ```bash
-find . -type f -size 1033c ! -executable
+cat inhere/maybehere07/.file2
 ```
-Output: 
-./maybehere07/.file2
-### 4. Read the Found File
-```bash
-cat ./maybehere07/.file2
+
+To see the units for yourself, try this in a scratch directory.
+
+```console
+$ printf 'abc\n' > sample
+$ find sample -type f -size 4c
+sample
+$ find sample -type f -size 1
+sample
 ```
-Output: Contains the password for bandit6
-Commands Used
 
-    cd inhere - Change to the inhere directory
+</details>
 
-    find . -type f -size 1033c ! -executable - Find file with specific properties
-
-    cat ./maybehere07/.file2 - Read the password file
-
-### Important Concepts
-
-### The find command with multiple filters:
-
-    - -type f - Search only for files (not directories)
-
-    - -size 1033c - Find files exactly 1033 bytes in size (c = bytes)
-
-    - ! -executable - Find files that are NOT executable
+[← Previous](LEVEL-05.md) · [All levels](README.md) · [Next →](LEVEL-07.md)

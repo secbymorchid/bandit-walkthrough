@@ -1,59 +1,31 @@
-# Bandit Level 2 → Level 3
+# 2 → 3 · Spaces and leading dashes
 
-## Level Information
-- **Level:** 2 → 3
-- **Username:** bandit2
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit3.html)
 
-## Level Goal
-The password for the next level is stored in a file called `spaces in this filename` located in the home directory.
+There are two separate questions here. How many arguments will the shell pass, and what will the program do with the first one?
 
-## Solution Steps
+<details>
+<summary>Keep the whole filename together</summary>
 
-### 1. Connect to Bandit2
 ```bash
-ssh bandit2@bandit.labs.overthewire.org -p 2220
+ls -A
+cat "./--spaces in this filename--"
 ```
-### 2. List All Files in Home Directory
-```bash
-ls -a
+
+The quotes keep the spaces in one argument. The `./` puts a dot at the start of that argument, so `cat` reads it as a path. The dashes at the end are part of the name too.
+
+Here is the same idea with a shorter filename. Both commands read the same file.
+
+```console
+$ printf 'draft\n' > './--my notes--'
+$ cat './--my notes--'
+draft
+$ cat -- '--my notes--'
+draft
 ```
-Output : 
-```bash
-.  ..  .bash_logout  .bashrc  .profile  --spaces in this filename--
-```
-### 3. Read the File with Spaces in Filename
 
-Since the filename contains spaces, we need special syntax:
+In the last line, the separate `--` ends option processing.
 
-Method 1: Using quotes
-```bash
-cat -- "--spaces in this filename--"
-```
-Method 2: Using relative path
-```bash
-cat ./"--spaces in this filename--"
-```
-Output: Contains the password for bandit3 
-## Commands Used
+</details>
 
-    - ls -a - List all directory contents
-
-    - cat -- "--spaces in this filename--" - Read file using -- to handle leading dashes
-
-    - cat ./"--spaces in this filename--" - Read file using relative path
-### Important Concepts
-## Dealing with Filenames Starting with --
-   
-    - Files starting with -- are problematic because -- is used to signal end of command options
-
-    - Using -- before the filename tells the command to treat everything after as filenames, not options
-
-    - Using ./ prefix also solves this issue by making it a path rather than just a filename
-
-
-
-
-
-
+[← Previous](LEVEL-02.md) · [All levels](README.md) · [Next →](LEVEL-04.md)

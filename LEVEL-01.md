@@ -1,45 +1,22 @@
-# Bandit Level 0 → Level 1
+# 0 → 1 · Start in the home directory
 
-## Level Information
-- **Level:** 0 → 1
-- **Username:** bandit0
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit1.html)
 
-## Level Goal
-The password for the next level is stored in a file called `readme` located in the home directory. Use this password to log into bandit1 using SSH.
+Before guessing a path, check where the shell put you. Linux filenames are case-sensitive, so the spelling in the directory listing matters.
 
-## Solution Steps
+<details>
+<summary>Find the first file</summary>
 
-### 1. Connect to Bandit0
 ```bash
-ssh bandit0@bandit.labs.overthewire.org -p 2220
-```
-### 2. List Files in Home Directory
-```bash
+pwd
 ls
+cat ./readme
 ```
-- Output: readme
 
-### 3. Read the Password File
-```bash
-cat readme
-```
-- Output: Contains the password for bandit1
+`ls` gives the name `readme` in lower case. The `./` means “in this directory”. It's optional here, but that same prefix solves a much less obvious problem in the next level.
 
-## Commands Used
--  ls - List directory contents
- - cat - Display file contents
+If you have already moved somewhere else, `cd ~` takes you back to your home directory.
 
-## Important Notes
+</details>
 
- - Save the password found in readme to your local machine
-
-- Use the password to log into bandit1 via SSH on port 2220
-
-- Passwords are not saved automatically - keep your own notes
-
- ## TIP 
- - Create a secure file on your local machine to store all level passwords and solution notes!
-
--  Passwords may change, so document your solution process
+[← Previous](LEVEL-00.md) · [All levels](README.md) · [Next →](LEVEL-02.md)

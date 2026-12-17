@@ -1,29 +1,29 @@
-# Bandit — Level 00
+# Level 0 · The first SSH login
 
-## Level Information
-- **Level:** 0
-- **Username:** bandit0
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit0.html)
 
-## Quick Start Commands
-- **SSH into the Bandit server for level 0**
+Start in a terminal on your own computer. The [game page](https://overthewire.org/wargames/bandit/) explains the numbering. This is the only note about getting connected. The next one starts inside the session.
+
+<details>
+<summary>Connect and check which account you’re using</summary>
+
+Use the login details from the prompt above. The lowercase `-p` selects the port.
+
 ```bash
-ssh bandit0@bandit.labs.overthewire.org -p 2220
+ssh -p 2220 bandit0@bandit.labs.overthewire.org
 ```
 
-## Authentication
-- When prompted for the password, enter the Level 0 password (available on the OverTheWire website).
+The password prompt stays blank while you type. Once you have a shell, check where you landed.
 
-## Successful Connection
-- If the connection succeeds, you'll see something like:
-Welcome to OverTheWire!
-...
-bandit0@bandit:~$
+```bash
+whoami
+pwd
+```
 
-## Hints (if you get stuck)
- - Ensure SSH is installed on your machine.
- - If you see "Permission denied", double-check:
-   username, host, port, and password.
- - If port 2220 is blocked on your network, try a different network.
+The first command should print `bandit0`. The second gives you a reference point for the first few file searches.
 
+When you change levels, use the new account name in a fresh connection from your own terminal. Keep the passwords out of your notes here.
+
+</details>
+
+[All levels](README.md) · [Next →](LEVEL-01.md)

@@ -1,53 +1,22 @@
-# Bandit Level 6 → Level 7
+# 6 → 7 · Owner, group and size
 
-## Level Information
-- **Level:** 6 → 7
-- **Username:** bandit6
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit7.html)
 
-## Level Goal
-The password for the next level is stored somewhere on the server and has these properties:
-- Owned by user bandit7
-- Owned by group bandit6
-- 33 bytes in size
+The search moves outside the home directory. Keep the file owner and group in separate columns when you read the clue.
 
-## Solution Steps
+<details>
+<summary>Read the matches and the errors separately</summary>
 
-### 1. Connect to Bandit6
 ```bash
-ssh bandit6@bandit.labs.overthewire.org -p 2220
+find / -type f -user bandit7 -group bandit6 -size 33c
 ```
-### 2. Search the Entire System for the File
-Use the find command with multiple criteria and error suppression:
-```bash
-find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null
-```
-Output: /var/lib/dpkg/info/bandit7.password
-### 3. Read the Found File
-```bash
-cat /var/lib/dpkg/info/bandit7.password
-```
-Output: Contains the password for bandit7
-## Commands Used
 
-    - find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null - Search entire system with specific criteria
+On the game host, some directories are outside the account's permissions. `find` writes matching paths to standard output and diagnostics to standard error. A permission warning for one directory doesn't invalidate a match elsewhere.
 
-    - cat /var/lib/dpkg/info/bandit7.password - Read the password file
+My original command ended in `2>/dev/null`. That hid every diagnostic, including a mistyped account name. If a search gives no matches, the first thing I'd do is leave the errors visible.
 
-### Important Concepts
-## System-Wide File Searching
+Check the owner, group and size of the matching path with `ls -l` before reading it.
 
-The find command with advanced filters:
+</details>
 
-    - / - Search from root directory (entire system)
-
-    - -type f - Search only for files
-
-    - -user bandit7 - Files owned by user bandit7
-
-    - -group bandit6 - Files owned by group bandit6
-
-    - -size 33c - Files exactly 33 bytes in size
-
-    - 2>/dev/null - Suppress permission denied errors
+[← Previous](LEVEL-06.md) · [All levels](README.md) · [Next →](LEVEL-08.md)
