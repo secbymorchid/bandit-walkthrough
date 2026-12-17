@@ -1,99 +1,66 @@
-# Bandit Level 12 → Level 13
+# 12 → 13 · Rebuild a file from a hexdump
 
-## Level Information
-- **Level:** 12 → 13
-- **Username:** bandit12
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit13.html)
 
-## Level Goal
-The password for the next level is stored in the file `data.txt`, which is a hexdump of a file that has been repeatedly compressed.
+One missing flag in my original notes changed the entire exercise. Before touching any of the archives, check whether you're looking at bytes or a text representation of them.
 
-## Solution Steps
+<details>
+<summary>Reverse the dump and identify each layer</summary>
 
-### 1. Connect to Bandit12
-```bash
-ssh bandit12@bandit.labs.overthewire.org -p 2220
-```
-### 2. Create a Temporary Working Directory
-```bash
-mktemp -d
-```
-Output: /tmp/tmp.random_name
-#### 3. Copy and Navigate to Working Directory
-```bash
-cp data.txt /tmp/tmp.random_name/
-cd /tmp/tmp.random_name
-```
-### 4. Convert Hexdump Back to Binary
-```bash
-xxd data.txt > data.bin
-```
-### 5. Identify and Extract Compression Layers
-Repeatedly check file type and extract:
-First layer - gzip:
-```bash
-file data.bin
-mv data.bin data.gz
-gzip -d data.gz
-```
-Second layer - bzip2:
-```bash
-file data
-mv data data.bz2
-bzip2 -d data.bz2
-```
-Third layer - gzip:
-```bash
-file data
-mv data data.gz
-gzip -d data.gz
-``` 
-Fourth layer - tar:
-```bash
-file data
-mv data data.tar
-tar -xf data.tar
-```
-Fifth layer - tar:
-```bash
-file data5.bin
-mv data5.bin data.tar
-tar -xf data.tar
-```
-Sixth layer - bzip2:
-```bash
-file data6.bin
-mv data6.bin data.bz2
-bzip2 -d data.bz2
-```
-Seventh layer - tar:
-```bash
-file data
-mv data data.tar
-tar -xf data.tar
-```
-Eighth layer - gzip:
-```bash
-file data8.bin
-mv data8.bin data.gz
-gzip -d data.gz
-```
-### 6. Read the Final Password
-```bash
-cat data
-```
-Output: Contains the password for bandit13
-## Commands Used
+I wrote `xxd data.txt > data.bin` in the original walkthrough. That makes a second dump. The `-r` flag reverses the first one. You can check the difference without logging in.
 
-    - mktemp -d - Create secure temporary directory
+```console
+$ printf 'Bandit\n' | xxd > sample.hex
+$ xxd -r sample.hex
+Bandit
+```
 
-    - xxd -r - Reverse hexdump to binary
+On the game host, start beside `data.txt`. Keep the original intact and work in a fresh directory.
 
-    - file - Identify file type
+```bash
+work=$(mktemp -d) || exit 1
+xxd -r data.txt > "$work/layer0"
+cd "$work" || exit 1
+file layer0
+```
 
-    - gzip -d - Decompress gzip files
+My notes recorded the following sequence. The filenames inside each tar archive come from its listing. If yours differ, use the name you see there.
 
-    - bzip2 -d - Decompress bzip2 files
+```bash
+gzip -dc layer0 > layer1
+file layer1
+bzip2 -dc layer1 > layer2
+file layer2
+gzip -dc layer2 > layer3
+file layer3
+```
 
-    - tar -xf - Extract tar archives
+The next two layers were tar archives. Listing each one first tells you which member to read. The capital `O` in `-xOf` sends that member to standard output.
+
+```bash
+tar -tf layer3
+tar -xOf layer3 data5.bin > layer4
+file layer4
+tar -tf layer4
+tar -xOf layer4 data6.bin > layer5
+file layer5
+```
+
+The last three steps were bzip2, tar and gzip.
+
+```bash
+bzip2 -dc layer5 > layer6
+file layer6
+tar -tf layer6
+tar -xOf layer6 data8.bin > layer7
+file layer7
+gzip -dc layer7 > result
+file result
+cat result
+```
+
+Stop if a type differs from the one you expected. The intermediate files are there so you can go back one step. When you're done, leave the directory and clean up the files you created.
+
+</details>
+
+[← Previous](LEVEL-12.md) · [All levels](README.md) · [Next →](LEVEL-14.md)

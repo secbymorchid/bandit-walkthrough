@@ -1,50 +1,27 @@
-# Bandit Level 10 → Level 11
+# 10 → 11 · Decode Base64
 
-## Level Information
-- **Level:** 10 → 11
-- **Username:** bandit10
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit11.html)
 
-## Level Goal
-The password for the next level is stored in the file `data.txt`, which contains base64 encoded data.
+You already know the encoding. Check the direction of the command before running it on the file.
 
-## Solution Steps
+<details>
+<summary>Decode a known example first</summary>
 
-### 1. Connect to Bandit10
-```bash
-ssh bandit10@bandit.labs.overthewire.org -p 2220
+```console
+$ printf 'Bandit\n' | base64
+QmFuZGl0Cg==
+$ printf 'QmFuZGl0Cg==\n' | base64 -d
+Bandit
 ```
-### 2. List Files in Home Directory
-```bash
-ls 
-```
-Output: data.txt
-### 3. Decode the Base64 Data
-Use base64 -d to decode the file:
+
+The newline after `Bandit` is part of the encoded input. Leave it out and the encoded text changes.
+
 ```bash
 base64 -d data.txt
 ```
-Output: Contains the password for bandit11
-## Commands Used
 
-    - ls - List files in directory
+Nothing in this round trip required a key. If a log contains Base64-encoded private data, treat the log as private too.
 
-    - base64 -d data.txt - Decode base64 encoded file
+</details>
 
-## Important Concepts
-## Base64 Encoding
-
-    - Base64 is a method for encoding binary data as ASCII text
-
-    - Commonly used for email attachments, web data, and storing binary in text formats
-
-    - Uses 64 characters (A-Z, a-z, 0-9, +, /) and = for padding
-
-## The base64 Command
-
-    - base64 -d decodes base64 data back to its original form
-
-    - Without -d flag, it encodes data to base64
-
-    - Can read from files or standard input
+[← Previous](LEVEL-10.md) · [All levels](README.md) · [Next →](LEVEL-12.md)

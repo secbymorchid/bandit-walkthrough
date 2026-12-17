@@ -1,54 +1,32 @@
-# Bandit Level 8 → Level 9
+# 8 → 9 · Why sort comes before uniq
 
-## Level Information
-- **Level:** 8 → 9
-- **Username:** bandit8
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit9.html)
 
-## Level Goal
-The password for the next level is stored in the file `data.txt` and is the only line of text that occurs only once.
+Try predicting what `uniq -u` will print for three lines in the order blue, red, blue.
 
-## Solution Steps
+<details>
+<summary>Run both versions</summary>
 
-### 1. Connect to Bandit8
-```bash
-ssh bandit8@bandit.labs.overthewire.org -p 2220
+```console
+$ printf 'blue\nred\nblue\n' > colours
+$ uniq -u colours
+blue
+red
+blue
+$ sort colours | uniq -u
+red
 ```
-### 2. List Files in Home Directory
-```bash
-ls
-```
-Output: data.txt
-### 3. Find the Unique Line
-Use sort and uniq -u to find the line that appears only once:
+
+`uniq` compares neighbours. In the first run each group has length one, even though blue appears twice. Sorting puts the two blues together. The `-u` flag then keeps just the groups with one member.
+
+For the level file, the same pipeline is enough.
+
 ```bash
 sort data.txt | uniq -u
 ```
-Output: Contains the password for bandit9
-### Commands Used
 
-    - ls - List files in directory
+If you're curious about the discarded lines, replace `-u` with `-c` to see each group's count.
 
-    - sort data.txt | uniq -u - Sort file and find unique line
+</details>
 
-## Important Concepts
-## The sort Command
-
-    - sort arranges lines in alphabetical/numerical order
-
-    - Necessary before using uniq as it only detects adjacent duplicates
-
-## The uniq Command
-
-    - uniq -u displays only unique lines (that appear exactly once)
-
-    - Requires sorted input to work correctly
-
-    - Without -u flag, it removes duplicate lines
-
-## Pipe Operator
-
-    - | passes output from one command to another
-
-    - Creates a pipeline for data processing
+[← Previous](LEVEL-08.md) · [All levels](README.md) · [Next →](LEVEL-10.md)

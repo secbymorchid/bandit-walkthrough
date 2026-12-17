@@ -1,44 +1,23 @@
-# Bandit Level 7 → Level 8
+# 7 → 8 · Search for a whole word
 
-## Level Information
-- **Level:** 7 → 8
-- **Username:** bandit7
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit8.html)
 
-## Level Goal
-The password for the next level is stored in the file `data.txt` next to the word `millionth`.
+A short search can also match a longer word. Decide how much of the line actually identifies the record you want.
 
-## Solution Steps
+<details>
+<summary>Compare two matches</summary>
 
-### 1. Connect to Bandit7
 ```bash
-ssh bandit7@bandit.labs.overthewire.org -p 2220
+grep -w 'millionth' data.txt
 ```
-### 2. List Files in Home Directory
-```bash
-ls -a
+
+`grep` prints the entire matching line, so you can read the field next to the word. The `-w` matters when other words share the same ending.
+
+```console
+$ printf 'tenmillionth red\nmillionth blue\n' | grep -w 'millionth'
+millionth blue
 ```
-Output: .  ..  .bash_logout  .bashrc  data.txt  .profile
-### 3.Search for the Password Next to "millionth
-Use grep to find the line containing "millionth":
-```bash
-grep "millionth" data.txt
-```
-Output: Contains the password for bandit8
-### Commands Used
 
-    - ls -a - List all files including hidden ones
+</details>
 
-    - grep "millionth" data.txt - Search for the word "millionth" in data.txt
-
-## Important Concepts
-## The grep Command
-
-    - grep searches for patterns in files
-
-    - Returns lines that match the specified pattern
-
-    - Case-sensitive by default (use -i for case-insensitive)
-
-    - Can use regular expressions for complex pattern matching
+[← Previous](LEVEL-07.md) · [All levels](README.md) · [Next →](LEVEL-09.md)
