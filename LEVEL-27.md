@@ -1,52 +1,22 @@
-# Bandit Level 26 → Level 27
+# 26 → 27 · Which account did the helper use?
 
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit27.html)
 
-## Level Information
-- **Level:** 26 → 27
+This level brings back a detail from [19 → 20](LEVEL-20.md). The helper has an owner, the shell has a user, and the running process has an effective identity.
 
-- **Username:** bandit26
+<details>
+<summary>Compare the evidence from both levels</summary>
 
-- **Host:** bandit.labs.overthewire.org
+In the first set-user-ID exercise I had the output of `id`. Here I recorded a single name from `whoami`. They answer slightly different questions.
 
-- **Port:** 2220
+| Observation | What it describes |
+| --- | --- |
+| Owner and mode shown by `ls -l` | The executable on disk |
+| `whoami` | The effective account of the process running it |
+| `id` | User and group IDs, including the effective ID when it differs |
 
-## Level Goal
-Good job getting a shell! Now find the password for bandit27.
+In the original example the helper reported `bandit27`. That observation applies to the helper's process. The shell that started it is still a separate process.
 
-## Solution Steps
-#### 1. From Previous Level Shell
-We should already have a bash shell from the previous exploit. If not, follow Level 25→26 steps first.
+</details>
 
-### 2. Check Available Files
-```bash
-ls -la
-```
-Output: Shows bandit27-do executable file
-
-### 3. Analyze the Setuid Executable
-```bash
-file bandit27-do
-```
-Output: Shows setuid ELF executable
-
-### 4. Exploit Setuid Privileges
-```bash
-./bandit27-do whoami
-```
-Output: Shows bandit27 (runs command as bandit27)
-
-### 5. Read Bandit27 Password
-```bash
-./bandit27-do cat /etc/bandit_pass/bandit27
-````
-Output: Contains the password for bandit27
-
-## Important Concepts
-### Setuid Exploitation
-- bandit27-do has setuid bit set
-
-- Executes commands with bandit27 privileges
-
-- Allows reading bandit27's password file
-
-- Demonstrates privilege escalation via misconfigured permissions
+[← Previous](LEVEL-26.md) · [All levels](README.md) · [Next →](LEVEL-28.md)
