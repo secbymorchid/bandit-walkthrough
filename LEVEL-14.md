@@ -1,49 +1,24 @@
-# Bandit Level 13 → Level 14
+# 13 → 14 · Which machine has the key?
 
-## Level Information
-- **Level:** 13 → 14
-- **Username:** bandit13
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit14.html)
 
-## Level Goal
-The password for the next level is stored in `/etc/bandit_pass/bandit14` and can only be read by user bandit14. You get a private SSH key that can be used to log into the next level.
+Start by naming the machine where your SSH client is running. That determines where it looks for an identity file and what `localhost` means.
 
-## Solution Steps
+<details>
+<summary>Separate the client, the account and the port</summary>
 
-### 1. Connect to Bandit13
-```bash
-ssh bandit13@bandit.labs.overthewire.org -p 2220
-```
-### 2. List Files in Home Directory
-```bash
-ls
-```
-Output: sshkey.private
-### 3. Use SSH Key to Connect to Bandit14
-```bash
-ssh -i sshkey.private bandit14@localhost
-```
-#### 4. Read the Bandit14 Password
-```bash
-cat /etc/bandit_pass/bandit14
-```
-Output: Contains the password for bandit14
-### Commands Used
+My old example switched to `localhost` and silently used the default SSH port. That made it hard to tell which endpoint the command was supposed to reach.
 
-    - ls - List files in directory
+| Piece | What it selects |
+| --- | --- |
+| `-i` | The identity file on the client |
+| `-p` | The port on the SSH server |
+| User before `@` | The account requested on that server |
 
-    - ssh -i sshkey.private bandit14@localhost - SSH using private key authentication
+The level supplies `sshkey.private`. Keep the private key out of copied terminal output and Git. The server checks a signature against the account's public key. It doesn't need a copy of the private key.
 
-    - cat /etc/bandit_pass/bandit14 - Read the password file
+After login, `whoami` is a quick way to check which account the new session is using.
 
-### Important Concepts
-### SSH Key Authentication
+</details>
 
-    - Private keys allow passwordless authentication
-
-    - -i flag specifies the identity file (private key)
-
-    - localhost refers to the current machine
-
-    - Key-based authentication is more secure than passwords
+[← Previous](LEVEL-13.md) · [All levels](README.md) · [Next →](LEVEL-15.md)

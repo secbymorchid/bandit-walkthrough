@@ -1,37 +1,22 @@
-# Bandit Level 14 → Level 15
+# 14 → 15 · Where is localhost?
 
-## Level Information
-- **Level:** 14 → 15
-- **Username:** bandit14
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit15.html)
 
-## Level Goal
-The password for the next level can be retrieved by submitting the password of the current level to port 30000 on localhost.
+The word `localhost` appears in both local and remote terminals. It points to a different place in each.
 
-## Solution Steps
+<details>
+<summary>Trace the connection from the prompt</summary>
 
-### 1. Connect to Bandit14
-```bash
-ssh bandit14@bandit.labs.overthewire.org -p 2220
+The SSH session is already open. A second program starts inside that session, so its loopback connection stays on the game host.
+
+```text
+Your terminal ── SSH ──▶ Bandit shell ── local TCP ──▶ level service
 ```
-### 2. Submit Current Password to Localhost Port 30000
-```bash
-nc localhost 30000
-```
-Then paste the current level's password and press Enter.
-Output: Contains the password for bandit15
-### Commands Used
 
-    - nc localhost 30000 - Connect to localhost on port 30000 using netcat
+In the exercise, `nc` is the text client. The service expects a complete line. An open connection with no response can simply mean the other end is waiting for a newline.
 
-## Important Concepts
-### Netcat (nc)
+Label the two ports separately in your notes. One gets you into the shell. The other belongs to the service inside the exercise.
 
-    - nc is a networking utility for reading from and writing to network connections
+</details>
 
-    - Used to connect to services on specific ports
-
-    - localhost refers to the current machine
-
-    - Port 30000 is where the password submission service is running
+[← Previous](LEVEL-14.md) · [All levels](README.md) · [Next →](LEVEL-16.md)

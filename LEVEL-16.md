@@ -1,48 +1,25 @@
-# Bandit Level 15 → Level 16
+# 15 → 16 · What a TLS handshake proves
 
-## Level Information
-- **Level:** 15 → 16
-- **Username:** bandit15
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit16.html)
 
-## Level Goal
-The password for the next level can be retrieved by submitting the password of the current level to port 30001 on localhost using SSL/TLS encryption.
+The previous service accepted a line of text directly. Here the client and server have to agree on TLS before exchanging that line.
 
-## Solution Steps
+<details>
+<summary>Read the connection output in two passes</summary>
 
-### 1. Connect to Bandit15
-```bash
-ssh bandit15@bandit.labs.overthewire.org -p 2220
-```
-### 2. Submit Current Password via SSL/TLS
-```bash
-openssl s_client -connect localhost:30001
-```
-Then paste the current level's password and press Enter.
+First, look for a negotiated TLS version and cipher. Then read the certificate verification result separately. A session can be encrypted even when the client hasn't established who is on the other end.
 
-Output: Contains the password for bandit16
-### Commands Used
+My earlier description of `openssl s_client` made verification sound automatic. The diagnostic client can continue after a certificate error.
 
-    - openssl s_client -connect localhost:30001 - Connect to localhost on port 30001 using SSL/TLS
+| Example output | What it tells you |
+| --- | --- |
+| `TLSv1.3` | The peers negotiated a protocol version. |
+| `Verify return code: 18 (self-signed certificate)` | The client did not establish a trusted certificate chain in this example. |
 
-## Important Concepts
-### OpenSSL s_client
+Those lines are illustrative. For a real application, require both a trusted chain and a match for the expected service name.
 
-    - s_client is an SSL/TLS client tool
+[OpenSSL’s notes on verification errors](https://docs.openssl.org/3.4/man1/openssl-s_client/#options)
 
-    - Used to connect to SSL/TLS encrypted services
+</details>
 
-    - -connect specifies the host and port to connect to
-
-    - Handles SSL certificate verification and encryption
-
-### SSL/TLS Encryption
-
-    - Provides secure encrypted communication
-
-    - Uses certificates for server authentication
-
-    - Port 30001 runs an SSL/TLS encrypted service
-
-    - Self-signed certificates may show verification warnings
+[← Previous](LEVEL-15.md) · [All levels](README.md) · [Next →](LEVEL-17.md)

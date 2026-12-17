@@ -1,36 +1,30 @@
-# Bandit Level 17 → Level 18
+# 17 → 18 · Read a diff in the right direction
 
-## Level Information
-- **Level:** 17 → 18
-- **Username:** bandit17
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit18.html)
 
-## Level Goal
-There are 2 files in the homedirectory: `passwords.old` and `passwords.new`. The password for the next level is in `passwords.new` and is the only line that has been changed between the two files.
+Which file did you put first? Reverse the arguments and the same change tells the opposite story.
 
-## Solution Steps
+<details>
+<summary>Read the changed pair</summary>
 
-### 1. Connect to Bandit17
-```bash
-ssh bandit17@bandit.labs.overthewire.org -p 2220
-```
-### 2. Compare the Two Password Files
 ```bash
 diff passwords.old passwords.new
 ```
-Output: Shows the changed line containing the password for bandit18
-### Commands Used
 
-    - diff passwords.old passwords.new - Compare two files and show differences
+In the default output, `<` belongs to the first file and `>` to the second. Here's a harmless comparison.
 
-## Important Concepts
-### The diff Command
+```console
+$ printf 'blue\n' > old
+$ printf 'green\n' > new
+$ diff old new || test "$?" -eq 1
+1c1
+< blue
+---
+> green
+```
 
-    - diff compares files line by line
+`1c1` means line 1 in the first file changed to line 1 in the second. The check after `diff` accepts exit status 1 for a difference. A higher status still signals an error.
 
-    - Shows which lines differ between files
+</details>
 
-    - Useful for finding changes in configuration files, code, or data
-
-    - Output format: < for first file, > for second file
+[← Previous](LEVEL-17.md) · [All levels](README.md) · [Next →](LEVEL-19.md)

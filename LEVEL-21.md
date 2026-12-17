@@ -1,56 +1,23 @@
-# Bandit Level 20 → Level 21
+# 20 → 21 · Who opens the connection?
 
-## Level Information
-- **Level:** 20 → 21
-- **Username:** bandit20
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit21.html)
 
-## Level Goal
-There is a setuid binary in the homedirectory that makes a connection to localhost on a specified port. It reads a line of text from the connection and compares it to the password of the current level. If correct, it transmits the password for the next level.
+Both processes run on the same machine. The direction of the first message is easy to confuse with the direction of the connection.
 
-## Solution Steps
+<details>
+<summary>Draw the exchange</summary>
 
-### 1. Connect to Bandit20
-```bash
-ssh bandit20@bandit.labs.overthewire.org -p 2220
+```text
+Listener                         suconnect
+   │ ◀──── opens connection ──────── │
+   │ ───── sends one line ─────────▶ │
+   │ ◀──── replies after checking ── │
 ```
-### 2. Understand the Setuid Binary
-```bash
-./suconnect
-```
-Output: Shows usage instructions
-### 3. Set Up Network Listener in One Terminal
-In one SSH session, set up a listener on port 1234 with the current password:
-```bash
-nc -l -p 1234 < /etc/bandit_pass/bandit20
-```
-### 4. Connect with suconnect in Another Terminal
-In a second SSH session, connect to the listener:
-```bash
-./suconnect 1234
-```
-Output: Confirms password match and sends the next password
-### Commands Used
-- ./suconnect - View binary usage
 
-- nc -l -p 1234 < /etc/bandit_pass/bandit20 - Set up listener with current password
+The listener waits for a connection. `suconnect` initiates it, then waits to read. That makes the listener the first side to send application data.
 
-- ./suconnect 1234 - Connect to listener to get next password
+The two terminals in my original notes were a way to watch both processes at once. The actual requirement is that the listener is ready when the other process connects. The diagram leaves the contents of both messages private.
 
-## Important Concepts
-### Network Communication
-- nc -l -p 1234 creates a TCP listener on port 1234
+</details>
 
-- Input redirection (<) sends file content through the connection
-
-- Localhost communication between processes
-
-### Two Terminal Sessions
-- Requires two simultaneous SSH connections
-
-- One acts as server (listener)
-
-- One acts as client (suconnect)
-
-- Demonstrates client-server communication
+[← Previous](LEVEL-20.md) · [All levels](README.md) · [Next →](LEVEL-22.md)

@@ -1,42 +1,23 @@
-# Bandit Level 18 → Level 19
+# 18 → 19 · A session that ends immediately
 
-## Level Information
-- **Level:** 18 → 19
-- **Username:** bandit18
-- **Host:** bandit.labs.overthewire.org
-- **Port:** 2220
+[OverTheWire prompt](https://overthewire.org/wargames/bandit/bandit19.html)
 
-## Level Goal
-The password for the next level is stored in a file `readme` in the homedirectory. Unfortunately, someone has modified `.bashrc` to log you out when you log in with SSH.
+A failed login and a successful login followed by an immediate exit can look similar. Pay attention to the order of the messages.
 
-## Solution Steps
+<details>
+<summary>Separate authentication from shell startup</summary>
 
-### 1. Execute Remote Command Without Interactive Shell
-```bash
-ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat readme"
+The clue points to `.bashrc`. In this exercise the interactive session closes during startup. An SSH request for one command has a different execution path from a request for an interactive prompt.
+
+My original note said that a remote command always skips `.bashrc`. That's too broad. [Bash documents a case](https://man7.org/linux/man-pages/man1/bash.1.html#INVOCATION) where a non-interactive shell started by a remote daemon reads that file too.
+
+A useful local check for shell startup scripts is whether `$-` contains the letter `i`. Here, Bash is running a single command.
+
+```console
+$ bash --noprofile --norc -c '[[ $- == *i* ]] && echo interactive || echo non-interactive'
+non-interactive
 ```
-Output: Contains the password for bandit19
-### Commands Used
 
-    - ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat readme" / Execute remote command directly without interactive shell
+</details>
 
-## Important Concepts
-### Non-Interactive SSH
-
-    - Running commands directly via SSH avoids the interactive shell
-
-    - Prevents .bashrc from executing and logging you out
-
-    - Useful for remote administration and automation
-
-    - Command is executed and connection closes immediately
-
-### .bashrc Modification
-
-    - .bashrc runs when an interactive shell starts
-
-    - Malicious modifications can disrupt normal login
-
-    - Bypass by running commands non-interactively
-
-    - Security consideration: be careful with shell configuration files
+[← Previous](LEVEL-18.md) · [All levels](README.md) · [Next →](LEVEL-20.md)
